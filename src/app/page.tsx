@@ -1,103 +1,108 @@
-import Image from "next/image";
+"use client"
+
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
+import Hero from "@/components/Hero"
+import FeaturedCars from "@/components/FeaturedCars"
+import HowToChoose from "@/components/HowToChoose"
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [searchText, setSearchText] = useState("")
+  const [brand, setBrand] = useState("")
+  const [condition, setCondition] = useState("")
+  const [priceRange, setPriceRange] = useState(5000000) // start at 5M ₦
+  const [formattedPrice, setFormattedPrice] = useState("₦5,000,000")
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  const router = useRouter()
+
+  useEffect(() => {
+    setFormattedPrice(`₦${priceRange.toLocaleString()}`)
+  }, [priceRange])
+
+  const handleSearch = () => {
+    const queryParams = new URLSearchParams()
+    if (searchText) queryParams.append("q", searchText)
+    if (brand) queryParams.append("brand", brand)
+    if (condition) queryParams.append("condition", condition)
+    if (priceRange) queryParams.append("maxPrice", priceRange.toString())
+
+    router.push(`/inventory?${queryParams.toString()}`)
+  }
+
+  return (
+    <>
+      <Hero />
+
+      {/* Filter/Search Bar */}
+      <section className="container mx-auto py-8 px-4">
+        <div className="flex flex-col items-center gap-3">
+          <h3 className="text-xl md:text-2xl font-semibold mb-3">Search by Filter</h3>
+
+          <div className="flex flex-col md:flex-row justify-center items-center gap-3 w-full">
+            <input
+              type="text"
+              placeholder="Search by make, model, or year"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              className="w-full md:w-1/4 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+
+            <select
+              value={brand}
+              onChange={(e) => setBrand(e.target.value)}
+              className="w-full md:w-1/6 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"
+            >
+              <option value="">All Brands</option>
+              <option value="ferrari">Ferrari</option>
+              <option value="lamborghini">Lamborghini</option>
+              <option value="porsche">Porsche</option>
+              <option value="bentley">Bentley</option>
+            </select>
+
+            <select
+              value={condition}
+              onChange={(e) => setCondition(e.target.value)}
+              className="w-full md:w-1/6 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-500"
+            >
+              <option value="">All Conditions</option>
+              <option value="new">New</option>
+              <option value="used">Used</option>
+              <option value="imported">Imported</option>
+            </select>
+
+            <div className="w-full md:w-1/4 flex flex-col items-center border border-gray-300 rounded-lg p-3">
+              <input
+                type="range"
+                min={0}
+                max={50000000}
+                step={500000}
+                value={priceRange}
+                onChange={(e) => setPriceRange(Number(e.target.value))}
+                className="w-4/5 accent-yellow-500 h-2 rounded-lg bg-gray-200 appearance-none cursor-pointer"
+                style={{
+                  background: `linear-gradient(to right, #FFC107 0%, #FFC107 ${
+                    (priceRange / 50000000) * 100
+                  }%, #e5e7eb ${(priceRange / 50000000) * 100}%, #e5e7eb 100%)`,
+                }}
+              />
+              <span className="mt-2 text-sm text-gray-700">
+                Max Price: {formattedPrice}
+              </span>
+            </div>
+
+            <button
+              onClick={handleSearch}
+              className="bg-yellow-500 text-black px-6 py-2 rounded-lg font-semibold hover:bg-yellow-600 transition"
+            >
+              Search
+            </button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+
+        <FeaturedCars />
+      </section>
+
+      <HowToChoose />
+    </>
+  )
 }
