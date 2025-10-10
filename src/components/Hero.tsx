@@ -3,7 +3,7 @@ import Image from "next/image"
 
 const Hero: React.FC = () => {
   return (
-    <section className="relative w-full h-[90vh]">
+    <section className="relative w-full h-[65vh] md:h-[90vh]">
       {/* Background video (desktop only) */}
       <video
         className="absolute w-full h-full object-cover hidden md:block"

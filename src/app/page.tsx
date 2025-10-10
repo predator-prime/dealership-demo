@@ -36,7 +36,9 @@ export default function Home() {
       {/* Filter/Search Bar */}
       <section className="container mx-auto py-8 px-4">
         <div className="flex flex-col items-center gap-3">
-          <h3 className="text-xl md:text-2xl font-semibold mb-3">Search by Filter</h3>
+          <h3 className="text-xl md:text-2xl font-semibold mb-3">
+            Search by Filter
+          </h3>
 
           <div className="flex flex-col md:flex-row justify-center items-center gap-3 w-full">
             <input
@@ -98,9 +100,10 @@ export default function Home() {
             </button>
           </div>
         </div>
-
-        <FeaturedCars />
       </section>
+
+      {/* ✅ Featured Cars moved out to remove extra padding */}
+      <FeaturedCars />
 
       <HowToChoose />
     </>
