@@ -1,7 +1,10 @@
-﻿import Image from "next/image";
+﻿"use client";
+
+import Image from "next/image";
 import Link from "next/link";
 
 interface CarCardProps {
+  id: number;
   name: string;
   price: string;
   image: string;
@@ -9,13 +12,15 @@ interface CarCardProps {
   mileage: number;
 }
 
-const CarCard: React.FC<CarCardProps> = ({ name, price, image, year, mileage }) => {
-  // Create a clean URL slug for inventory details link
+const CarCard: React.FC<CarCardProps> = ({ id, name, price, image, year, mileage }) => {
   const slug = name.toLowerCase().replace(/\s+/g, "-");
 
   return (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-1">
-      {/* ✅ Optimized image */}
+    <Link
+      href={`/inventory/${id}/${slug}`}
+      className="block bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition transform hover:-translate-y-1"
+    >
+      {/* Image */}
       <div className="relative w-full h-48">
         <Image
           src={image}
@@ -27,20 +32,19 @@ const CarCard: React.FC<CarCardProps> = ({ name, price, image, year, mileage }) 
         />
       </div>
 
+      {/* Content */}
       <div className="p-4">
         <h3 className="text-lg font-semibold text-gray-900">{name}</h3>
         <p className="text-gray-600">
           {year} • {mileage.toLocaleString()} km
         </p>
         <p className="text-yellow-500 font-bold text-lg mt-2">{price}</p>
-        <Link
-          href={`/inventory/${slug}`}
-          className="mt-3 inline-block w-full text-center px-4 py-2 bg-yellow-500 text-black rounded-lg font-semibold hover:bg-yellow-600 transition"
-        >
+
+        <div className="mt-3 w-full text-center px-4 py-2 bg-yellow-500 text-black rounded-lg font-semibold hover:bg-yellow-600 transition">
           View Details
-        </Link>
+        </div>
       </div>
-    </div>
+    </Link>
   );
 };
 
