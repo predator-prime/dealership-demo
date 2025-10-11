@@ -1,4 +1,6 @@
-﻿export default function AboutPage() {
+﻿import Link from "next/link";
+
+export default function AboutPage() {
   return (
     <main className="bg-gray-50">
       {/* Hero Section */}
@@ -13,8 +15,8 @@
       <section className="container mx-auto px-4 py-16 text-center">
         <h2 className="text-3xl font-bold text-gray-900 mb-6">Who We Are</h2>
         <p className="max-w-3xl mx-auto text-lg text-gray-700 leading-relaxed">
-          Our dealership platform connects buyers with premium cars from trusted dealers across the country. 
-          Whether you’re searching for a brand-new luxury ride or a reliable pre-owned vehicle, 
+          Our dealership platform connects buyers with premium cars from trusted dealers across the country.
+          Whether you’re searching for a brand-new luxury ride or a reliable pre-owned vehicle,
           we make the process simple, transparent, and enjoyable.
         </p>
       </section>
@@ -25,14 +27,14 @@
           <div>
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Our Mission</h3>
             <p className="text-gray-700 leading-relaxed">
-              To simplify car buying and selling by providing a modern, trustworthy, 
+              To simplify car buying and selling by providing a modern, trustworthy,
               and seamless experience for both customers and dealerships.
             </p>
           </div>
           <div>
             <h3 className="text-2xl font-semibold text-gray-900 mb-4">Our Vision</h3>
             <p className="text-gray-700 leading-relaxed">
-              To become the leading online hub for premium cars, 
+              To become the leading online hub for premium cars,
               setting new standards for convenience, transparency, and customer satisfaction.
             </p>
           </div>
@@ -66,13 +68,13 @@
         <h2 className="text-3xl font-bold text-gray-900 mb-6">
           Ready to Find Your Next Car?
         </h2>
-        <a
+        <Link
           href="/inventory"
           className="inline-block bg-yellow-500 text-black px-8 py-3 rounded-lg font-semibold hover:bg-yellow-600 transition"
         >
           Browse Cars
-        </a>
+        </Link>
       </section>
     </main>
-  )
+  );
 }
