@@ -169,6 +169,7 @@ export default function InventoryContent() {
           {filteredCars.map((car) => (
             <CarCard
               key={car.id}
+              id={car.id} // ✅ FIXED: Pass id prop to match CarCardProps
               name={car.name}
               price={car.price}
               image={car.image}

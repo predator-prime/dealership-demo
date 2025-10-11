@@ -23,6 +23,7 @@ const FeaturedCars: React.FC = () => {
           {randomCars.map((car) => (
             <CarCard
               key={car.id}
+              id={car.id}             
               name={car.name}
               price={car.price}
               image={car.image}
