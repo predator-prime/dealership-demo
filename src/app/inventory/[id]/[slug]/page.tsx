@@ -20,6 +20,17 @@ interface Car {
   sellerName: string;
   sellerPhone: string;
   sellerEmail: string;
+
+  // ✅ Added fields
+  vin: string;
+  bodyType: string;
+  drivetrain: string;
+  color: string;
+  engine: string;
+  registered: boolean;
+  doors: number;
+  seats: number;
+  features: string[];
 }
 
 export default function CarDetailsPage() {
@@ -45,7 +56,6 @@ export default function CarDetailsPage() {
       description:
         "This sleek SUV offers both power and comfort. With a spotless interior, accident-free history, and smooth handling, it's the perfect blend of performance and luxury. Fully registered and ready to drive.",
       images: [
-        // try commenting these out to test the placeholder
         "/cars/bmw-x5.jpg",
         "/cars/bmw-x5-2.jpg",
         "/cars/bmw-x5-3.jpg",
@@ -54,6 +64,24 @@ export default function CarDetailsPage() {
       sellerName: "AutoWorld Ltd",
       sellerPhone: "+234 801 234 5678",
       sellerEmail: "sales@autoworld.ng",
+
+      // ✅ New fields
+      vin: "WBA7U2C54JB123456",
+      bodyType: "SUV",
+      drivetrain: "AWD",
+      color: "Black",
+      engine: "3.0L Turbocharged V6",
+      registered: true,
+      doors: 4,
+      seats: 5,
+      features: [
+        "Leather Seats",
+        "Panoramic Roof",
+        "Reverse Camera",
+        "Adaptive Cruise Control",
+        "Keyless Entry",
+        "Apple CarPlay / Android Auto",
+      ],
     };
 
     setCar(dummyCar);
@@ -131,6 +159,14 @@ export default function CarDetailsPage() {
               <p><span className="font-semibold">Transmission:</span> {car!.transmission}</p>
               <p><span className="font-semibold">Fuel:</span> {car!.fuel}</p>
               <p><span className="font-semibold">Location:</span> {car!.location}</p>
+              <p><span className="font-semibold">VIN:</span> {car!.vin}</p>
+              <p><span className="font-semibold">Body Type:</span> {car!.bodyType}</p>
+              <p><span className="font-semibold">Drivetrain:</span> {car!.drivetrain}</p>
+              <p><span className="font-semibold">Color:</span> {car!.color}</p>
+              <p><span className="font-semibold">Engine:</span> {car!.engine}</p>
+              <p><span className="font-semibold">Registered:</span> {car!.registered ? "Yes" : "No"}</p>
+              <p><span className="font-semibold">Doors:</span> {car!.doors}</p>
+              <p><span className="font-semibold">Seats:</span> {car!.seats}</p>
             </div>
           </div>
 
@@ -144,6 +180,18 @@ export default function CarDetailsPage() {
       <div className="bg-white shadow-md rounded-2xl p-6 mb-8">
         <h2 className="text-2xl font-semibold mb-3">Description</h2>
         <p className="text-gray-700 leading-relaxed text-base">{car!.description}</p>
+      </div>
+
+      {/* ✅ Features List */}
+      <div className="bg-white shadow-md rounded-2xl p-6 mb-8">
+        <h2 className="text-2xl font-semibold mb-4">Features & Extras</h2>
+        <ul className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-gray-700">
+          {car!.features.map((feature, i) => (
+            <li key={i} className="flex items-center gap-2">
+              <span className="text-yellow-500">✔</span> {feature}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* ✅ Seller Card */}
